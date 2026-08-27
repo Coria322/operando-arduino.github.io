@@ -1,18 +1,19 @@
 :root{
-  --bg: #07110d;
-  --bg-2: #0b1a14;
-  --pcb: #0d3b2a;
-  --pcb-edge: #114a34;
-  --copper: #c58f3c;
-  --copper-bright: #e0b464;
-  --silk: #eef3ea;
-  --ink-dim: #8fa79b;
-  --danger: #ff4d4d;
-  --danger-glow: #ff4d4d55;
-  --success: #4fe0a0;
-  --success-glow: #4fe0a055;
-  --panel: #0c1f18;
-  --panel-border: #1c4634;
+  --bg: #071716;
+  --bg-2: #0a1d1c;
+  --pcb: #00838a;
+  --pcb-edge: #045b60;
+  --copper: #ffffff;
+  --copper-bright: #ffffff;
+  --silk: #f3fbfa;
+  --ink-dim: #6f9997;
+  --danger: #ff5a5a;
+  --danger-glow: #ff5a5a40;
+  --success: #3ee0a8;
+  --success-glow: #3ee0a840;
+  --panel: #0a1c1b;
+  --panel-border: #123a39;
+  --accent: #22c7ce;
   --mono: 'Space Mono', 'Courier New', monospace;
   --sans: 'Inter', system-ui, sans-serif;
 }
@@ -21,19 +22,10 @@
 
 html,body{
   margin:0; padding:0;
-  background: radial-gradient(ellipse at top, var(--bg-2), var(--bg) 70%);
+  background: var(--bg);
   color: var(--silk);
   font-family: var(--sans);
   min-height:100vh;
-}
-
-.scanlines{
-  position:fixed; inset:0; pointer-events:none; z-index:50;
-  background: repeating-linear-gradient(
-    to bottom, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px,
-    transparent 1px, transparent 3px
-  );
-  mix-blend-mode: overlay;
 }
 
 /* ---------- Topbar ---------- */
@@ -47,9 +39,8 @@ html,body{
 .brand{ display:flex; align-items:center; gap:14px; }
 
 .brand-mark{
-  font-size: 30px;
-  color: var(--copper-bright);
-  text-shadow: 0 0 12px var(--copper);
+  font-size: 28px;
+  color: var(--pcb);
 }
 
 .brand h1{
@@ -60,7 +51,7 @@ html,body{
   color: var(--silk);
 }
 
-.brand-sub{ color: var(--copper-bright); }
+.brand-sub{ color: var(--accent); }
 
 .tagline{
   margin: 2px 0 0;
@@ -84,7 +75,7 @@ html,body{
 .hud-value{
   font-family: var(--mono);
   font-size: 20px;
-  color: var(--copper-bright);
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 
@@ -93,7 +84,6 @@ html,body{
   width:14px; height:22px;
   border-radius: 3px;
   background: var(--danger);
-  box-shadow: 0 0 8px var(--danger-glow);
   transition: all .3s ease;
 }
 .fuse.spent{
@@ -141,15 +131,14 @@ html,body{
   80%{ transform: translateX(4px); }
 }
 
-.board-frame.flash-danger{ box-shadow: 0 0 0 3px var(--danger), 0 0 30px var(--danger-glow); }
-.board-frame.flash-success{ box-shadow: 0 0 0 3px var(--success), 0 0 30px var(--success-glow); }
+.board-frame.flash-danger{ box-shadow: 0 0 0 2px var(--danger); }
+.board-frame.flash-success{ box-shadow: 0 0 0 2px var(--success); }
 
 #board-svg{ width:100%; height:auto; display:block; }
 
 .pcb{ fill: var(--pcb); }
 .pcb-edge{ fill:none; stroke: var(--pcb-edge); stroke-width:3; }
 .hole{ fill: var(--bg); stroke: var(--pcb-edge); stroke-width:2; }
-.trace{ fill:none; stroke: var(--copper); stroke-width:1.5; opacity:.35; }
 
 .metal{ fill:#9aa3a8; }
 .metal-dark{ fill:#585f63; }
@@ -178,28 +167,27 @@ html,body{
 .hotspot{ cursor:pointer; outline:none; }
 .hotspot .ring{
   fill: transparent;
-  stroke: var(--copper-bright);
-  stroke-width: 2;
-  stroke-dasharray: 4 3;
-  opacity: .85;
-  animation: spin 6s linear infinite;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  opacity: .55;
+  animation: pulse 2.6s ease-in-out infinite;
   transform-origin: center;
 }
 .hotspot .dot{
-  fill: var(--copper-bright);
+  fill: var(--accent);
   opacity:.9;
 }
-.hotspot:hover .ring, .hotspot:focus .ring{ stroke: #fff; }
+.hotspot:hover .ring, .hotspot:focus .ring{ stroke: #fff; opacity: 1; }
 
-@keyframes spin{
-  from{ transform: rotate(0deg); }
-  to{ transform: rotate(360deg); }
+@keyframes pulse{
+  0%,100%{ opacity:.35; }
+  50%{ opacity:.85; }
 }
 
 .hotspot.solved .ring{
   stroke: var(--success);
+  opacity: 1;
   animation:none;
-  stroke-dasharray:none;
 }
 .hotspot.solved .dot{ fill: var(--success); }
 
@@ -232,7 +220,7 @@ html,body{
   font-size: 15px;
   letter-spacing: 1px;
   margin: 0 0 4px;
-  color: var(--copper-bright);
+  color: var(--accent);
 }
 
 .panel-hint{
@@ -261,12 +249,12 @@ html,body{
   transition: all .15s ease;
 }
 
-.label-chip:hover{ border-color: var(--copper); }
+.label-chip:hover{ border-color: var(--accent); }
 
 .label-chip.armed{
-  border-color: var(--copper-bright);
-  background: #17301f;
-  box-shadow: 0 0 0 1px var(--copper-bright), 0 0 12px var(--copper-bright)33;
+  border-color: var(--accent);
+  background: #103330;
+  box-shadow: 0 0 0 1px var(--accent);
 }
 
 .label-chip.done{
@@ -309,8 +297,8 @@ html,body{
 
 .btn-primary{
   font-family: var(--mono);
-  background: var(--copper-bright);
-  color: #12200f;
+  background: var(--accent);
+  color: #06201f;
   border: none;
   padding: 12px 22px;
   border-radius: 10px;
